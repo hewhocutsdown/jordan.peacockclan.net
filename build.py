@@ -2,8 +2,6 @@
 """Build docs/ (what GitHub Pages serves) from content/ and static/. Standard library only."""
 import json, shutil
 from math import sin
-from datetime import datetime, timezone
-from email.utils import format_datetime
 from html import escape as e
 from pathlib import Path
 
@@ -43,7 +41,6 @@ def page(path, title, main, desc=None, cls=''):
 <meta property="og:description" content="{e(desc or SITE['description'])}">
 <meta property="og:url" content="{SITE['url']}{path}">
 <meta property="og:image" content="{SITE['url']}/img/og.jpg">
-<link rel="alternate" type="application/rss+xml" title="{e(SITE['name'])}" href="/rss.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{e(FONTS)}">
@@ -55,7 +52,7 @@ def page(path, title, main, desc=None, cls=''):
 <main id="main">
 {main}
 </main>
-<footer><nav aria-label="Elsewhere">{links}<a href="/rss.xml" target="_blank" rel="noopener">RSS</a></nav></footer>
+<footer><nav aria-label="Elsewhere">{links}</nav></footer>
 </body>
 </html>
 '''
@@ -158,17 +155,6 @@ def gm():
 def cvlist(items):
     return '<ul class="rows small">' + ''.join(f'<li>{link(t, u) if u else f"<b>{e(t)}</b>"}<span>{e(v)}</span><time>{y}</time></li>' for t, v, y, u in items) + '</ul>'
 
-def rss():
-    items = ''
-    for i in sorted((i for i in SITE['writing'] + SITE['fiction'] if len(i['date']) == 10), key=lambda i: i['date'], reverse=True):
-        u = f"{SITE['url']}/{i['slug']}/"
-        d = format_datetime(datetime.fromisoformat(i['date']).replace(hour=12, tzinfo=timezone.utc))
-        items += f"<item><title>{e(i['title'])}</title><link>{u}</link><guid>{u}</guid><pubDate>{d}</pubDate></item>\n"
-    return f'''<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>{e(SITE['name'])}</title><link>{SITE['url']}/</link><description>{e(SITE['description'])}</description>
-{items}</channel></rss>
-'''
-
 def main():
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / 'static', OUT)
@@ -201,7 +187,6 @@ def main():
     left = {f.stem for f in (ROOT / 'content/pages').glob('*.html')} - done
     if left: raise SystemExit(f'content/pages not listed in site.json: {sorted(left)}')
     page('/404', 'Page not found', '<header class="wide sun"><h1>Page not found</h1>' + art('ink-eyes', 'Ink close-up of a pair of eyes under tousled hair', '2000/1116', 'fade') + '</header>' + edge('paper', 2) + '<div class="sheet"><p><a href="/">Go to the home page</a></p></div>')
-    (OUT / 'rss.xml').write_text(rss(), 'utf-8')
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f"<url><loc>{SITE['url']}{u}</loc></url>\n" for u in urls) + '</urlset>\n', 'utf-8')
     print(f'{len(urls)} pages -> {OUT}')
 
