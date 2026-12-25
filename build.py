@@ -62,8 +62,8 @@ def games():
 
 def books(full):
     return '<div class="books">' + ''.join(
-        f'<a href="https://www.amazon.com/dp/{asin}"><img src="/img/{img}" alt="{"" if full else e(t)}" width="300" height="479" loading="lazy">'
-        + (f'<b>{e(t)}</b><span>{e(by)}, {e(pub)}</span>' if full else '') + '</a>' for t, by, pub, img, asin in SITE['books']) + '</div>'
+        f'<a href="{e(url)}"><img src="/img/{img}" alt="{"" if full else e(t)}" width="300" height="479" loading="lazy">'
+        + (f'<b>{e(t)}</b><span>{e(by)}, {e(pub)}</span>' if full else '') + '</a>' for t, by, pub, img, url in SITE['books']) + '</div>'
 
 def link(t, u):
     return f'<a href="{e(u)}">{e(t)}</a>' if u else e(t)
@@ -101,8 +101,8 @@ def main():
 <section><h2><a href="/games/">Games</a></h2>{games()}</section>''', cls='home')
     page('/writing/', 'Writing', f"<h1>Writing</h1><h2>Essays</h2>{rows(SITE['writing'])}<h2>Fiction</h2>{rows(SITE['fiction'])}<h2>Drafts</h2>{rows(SITE['drafts'])}")
     page('/talks/', 'Talks', f"<h1>Talks and interviews</h1>{rows(SITE['talks'])}")
-    page('/ebooks/', 'Books', f'<h1>Books edited</h1><p>Curated and edited for <a href="https://www.ribbonfarm.com/">Ribbonfarm</a> and <a href="https://breakingsmart.com/">Breaking Smart</a>.</p>{books(True)}')
-    page('/games/', 'Games', f'<h1>Games</h1>{games()}')
+    page('/ebooks/', 'Books', f'<h1>Books edited</h1><p>The Venkatesh Rao titles were also curated, for <a href="https://www.ribbonfarm.com/">Ribbonfarm</a> and <a href="https://breakingsmart.com/">Breaking Smart</a>.</p>{books(True)}')
+    page('/games/', 'Games', f'<h1>Games</h1>{games()}<h2>Client work</h2><p>{e(SITE["client_games"])}</p>')
     page('/about/', 'About', f'<h1>About</h1><div class="about">{ink}<div>{intro}</div></div>')
     page('/cv/', 'CV', f"<h1>{e(SITE['name'])}</h1><p class=\"lede\">{e(CV['profile'])}</p><h2>Work</h2>{entries(CV['work'])}<h2>Volunteering</h2>{entries(CV['volunteering'])}<h2>Education</h2>{entries(CV['education'])}"
          + ''.join(f'<h2>{e(h)}</h2>{cvlist(i)}' for h, i in CV['lists']), desc='Curriculum vitae of Jordan Peacock.', cls='cv')

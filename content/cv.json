@@ -15,7 +15,7 @@
       "dates": "2018 – present",
       "text": "Board games, roleplaying games and card games, and local and online gaming events.",
       "points": [
-        "Developed a card game for the Gottlieb Duttweiler Institute, a Swiss think tank.",
+        "Private client game design, including a card game for the Gottlieb Duttweiler Institute, a Swiss think tank, and work for Mastra.",
         "Prototyped a blockchain trading card game, Situation Normal."
       ]
     },
@@ -306,16 +306,28 @@
       "Edited volumes",
       [
         [
-          "Breaking Smart: How Software is Eating the World",
-          "Venkatesh Rao",
+          "AI Agents in Production",
+          "Sam Bhagwat",
+          "2026",
+          "/ebooks/"
+        ],
+        [
+          "Principles of Building AI Agents, 3rd edition",
+          "Sam Bhagwat",
+          "2026",
+          "/ebooks/"
+        ],
+        [
+          "Extend Your Mind: Praxis Volume 2",
+          "Tiago Forte",
           "2018",
           "/ebooks/"
         ],
         [
-          "Extend Your Mind: Praxis Vol. 2",
-          "Tiago Forte",
-          "2017",
-          ""
+          "Breaking Smart: How Software is Eating the World",
+          "Venkatesh Rao",
+          "2018",
+          "/ebooks/"
         ],
         [
           "Crash Early, Crash Often",

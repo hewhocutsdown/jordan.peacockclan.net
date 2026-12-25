@@ -4,7 +4,7 @@
   "description": "Jordan Peacock: CV, essays, talks, books and games.",
   "intro": [
     "Chair of the Sannvev Institute in Winnipeg. Founder of Sortilege Incorporated, which makes and runs games. Co-founded Becoming Machinic, a process automation company, and ran it from 2014 to 2026.",
-    "Edited ebooks for Ribbonfarm and Breaking Smart. Studied philosophy of technology at Metropolitan State University and political theology at the European Graduate School."
+    "Edits books, including Sam Bhagwat's AI Agents in Production and the Ribbonfarm Roughs series. Studied philosophy of technology at Metropolitan State University and political theology at the European Graduate School."
   ],
   "links": [
     ["LinkedIn", "https://www.linkedin.com/in/jordanlanepeacock/"],
@@ -45,12 +45,16 @@
     {"slug": "situation-normal", "title": "Situation Normal", "date": "2018", "venue": "Card game, announced at RefactorCamp", "img": "situation-normal.jpg"},
     {"slug": "be-slightly-evil", "title": "Be Slightly Evil", "date": "2014", "venue": "Two sets of 250 cards", "img": "bse-lands.jpg"}
   ],
+  "client_games": "Private client game design, including for the Gottlieb Duttweiler Institute and Mastra.",
   "books": [
-    ["The Rust Age: The Art of Refactored Perception", "Venkatesh Rao", "Ribbonfarm Roughs", "book-art-of-refactored-perception.jpg", "B0757VFXVR"],
-    ["The Rust Age: Getting Ahead, Getting Along, Getting Away", "Venkatesh Rao", "Ribbonfarm Roughs", "book-getting-ahead.jpg", "B0757ZZS6G"],
-    ["The Rust Age: Towards An Appreciative View of Technology", "Venkatesh Rao", "Ribbonfarm Roughs", "book-appreciative-view.jpg", "B07582JRM1"],
-    ["The Rust Age: Mysteries of Money", "Venkatesh Rao", "Ribbonfarm Roughs", "book-mysteries-of-money.jpg", "B0758154B3"],
-    ["Crash Early, Crash Often", "Venkatesh Rao", "Ribbonfarm Roughs", "book-crash-early.jpg", "B073X89RWK"],
-    ["Breaking Smart Season 1", "Venkatesh Rao", "Breaking Smart", "book-breaking-smart.jpg", "B079Q77446"]
+    ["AI Agents in Production", "Sam Bhagwat", "Mastra", "book-agents-in-production.jpg", "https://mastra.ai/books/ai-agents-in-production"],
+    ["Principles of Building AI Agents, 3rd edition", "Sam Bhagwat", "Mastra", "book-principles-3e.jpg", "https://mastra.ai/books/principles-of-building-ai-agents"],
+    ["Extend Your Mind: Praxis Volume 2", "Tiago Forte", "Forte Labs", "book-extend-your-mind.jpg", "https://fortelabs.com/blog/new-book-extend-your-mind/"],
+    ["The Rust Age: The Art of Refactored Perception", "Venkatesh Rao", "Ribbonfarm Roughs", "book-art-of-refactored-perception.jpg", "https://www.amazon.com/dp/B0757VFXVR"],
+    ["The Rust Age: Getting Ahead, Getting Along, Getting Away", "Venkatesh Rao", "Ribbonfarm Roughs", "book-getting-ahead.jpg", "https://www.amazon.com/dp/B0757ZZS6G"],
+    ["The Rust Age: Towards An Appreciative View of Technology", "Venkatesh Rao", "Ribbonfarm Roughs", "book-appreciative-view.jpg", "https://www.amazon.com/dp/B07582JRM1"],
+    ["The Rust Age: Mysteries of Money", "Venkatesh Rao", "Ribbonfarm Roughs", "book-mysteries-of-money.jpg", "https://www.amazon.com/dp/B0758154B3"],
+    ["Crash Early, Crash Often", "Venkatesh Rao", "Ribbonfarm Roughs", "book-crash-early.jpg", "https://www.amazon.com/dp/B073X89RWK"],
+    ["Breaking Smart Season 1", "Venkatesh Rao", "Breaking Smart", "book-breaking-smart.jpg", "https://www.amazon.com/dp/B079Q77446"]
   ]
 }
