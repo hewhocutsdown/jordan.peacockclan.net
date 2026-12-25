@@ -123,7 +123,7 @@ def gm():
     run = lambda alt: ''.join(f'<li{" class=dark" if s["dark"] else ""}>{img(s, s["name"] if alt else "")}</li>' for s in g['systems'])
     return ('<div class="say">' + ''.join(f'<p>{e(p)}</p>' for p in g['intro']) + '</div>'
             + '<p class="buttons">' + ''.join(f'<a class="button" href="{e(u)}">{e(t)}</a>' for t, u in g['links']) + '</p>'
-            + f'<h3 class="sub">Publishers</h3><ul class="orgs pubs">{pubs}</ul><h3 class="sub">Systems</h3>'
+            + f'<h3 class="sub">Collaborated With</h3><ul class="orgs pubs">{pubs}</ul><h3 class="sub">Systems</h3>'
             + f'<div class="reel"><div class="track"><ul>{run(True)}</ul><ul aria-hidden="true">{run(False)}</ul></div></div>'
             + f'<p class="also">{g["press"]}</p>')
 
