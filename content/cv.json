@@ -2,12 +2,20 @@
   "profile": "Works at the intersections of business requirements, technical specifications and policy compliance. Translates organizational and legal requirements into technical specifications, and explains technical constraints to the organization and its users.",
   "work": [
     {
+      "role": "Software consultancy",
+      "org": "Dryad Saddle",
+      "dates": "Present",
+      "text": "",
+      "points": []
+    },
+    {
       "role": "Chair",
       "org": "Sannvev Institute, Winnipeg",
       "dates": "2026 – present",
       "text": "Canadian not-for-profit that charters open standards and reference implementations for trust, provenance and verifiability in AI and information systems.",
       "points": [],
-      "url": "https://sannvev.ca"
+      "url": "https://sannvev.ca",
+      "logo": "/img/logo-sannvev.png"
     },
     {
       "role": "Founder",
@@ -17,7 +25,9 @@
       "points": [
         "Private client game design, including a card game for the Gottlieb Duttweiler Institute, a Swiss think tank, and work for Mastra.",
         "Prototyped a blockchain trading card game, Situation Normal."
-      ]
+      ],
+      "logo": "/img/logo-sortilege.jpg",
+      "url": "https://sortilege.online/"
     },
     {
       "role": "Co-founder and CEO",

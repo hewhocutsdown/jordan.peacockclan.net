@@ -15,26 +15,16 @@ NAV = [('CV', '/cv/'), ('Writing', '/writing/'), ('Talks', '/talks/'), ('Books',
 FONTS = 'https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979..2050&family=Libre+Franklin:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&display=swap'
 urls = []
 
-def curve(s, i):
-    """One strand of a current. static/flow.js animates the same formula."""
-    pts = []
-    for k in range(37):
-        x = k / 36
-        y = 96 + i * 5.2 + (44 - i * 1.6) * sin(x * 5.2 + s + i * .07) + 15 * sin(x * 11 + s * 2 + i * .16)
-        pts.append(f'{x * 1000:.0f} {y:.1f}')
-    return 'M' + 'L'.join(pts)
-
-def current(line, to, s):
-    """Flowing strands that carry one colour field into the next."""
-    strands = ''.join(f'<path data-i="{i}" d="{curve(s, i)}" stroke-width="{[1, 2.6, 1.2, 4.5, 1, 1.8, 3.2][i % 7]}"/>' for i in range(14))
-    return (f'<svg class="current" data-s="{s}" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true" style="--line:var(--{line});--to:var(--{to})">'
-            f'<path class="fill" data-i="14" d="{curve(s, 14)}V262H0Z"/>{strands}</svg>')
+def edge(to, s):
+    """A wave-shaped edge where one colour field meets the next."""
+    pts = 'L'.join(f'{k / 36 * 1000:.0f} {50 + 30 * sin(k / 36 * 5.2 + s) + 12 * sin(k / 36 * 11 + s * 2):.1f}' for k in range(37))
+    return f'<svg class="edge" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--{to})" d="M{pts}V101H0Z"/></svg>'
 
 def art(name, label, ar='2400/1340', cls=''):
     return f'<div class="art {cls}" role="img" aria-label="{e(label)}" style="--art:url(/img/{name}.webp);--ar:{ar}"></div>'
 
 def masthead(h1, extra=''):
-    return f'<header class="masthead sun"><h1>{e(h1)}</h1>{extra}</header>' + current('sun-ink', 'paper', 1.3)
+    return f'<header class="masthead sun"><h1>{e(h1)}</h1>{extra}</header>' + edge('paper', 1.3)
 
 def page(path, title, main, desc=None, cls=''):
     home = path == '/'
@@ -91,11 +81,22 @@ def books(full):
 def link(t, u):
     return f'<a href="{e(u)}">{e(t)}</a>' if u else e(t)
 
+def logo(j):
+    return f'<img src="{j["logo"]}" alt="" width="96" height="96">' if j.get('logo') else ''
+
 def entries(items):
     return ''.join(
-        f'<article class="job"><p class="dates">{e(j["dates"])}</p><div><h3>{e(j["role"])}</h3><p class="org">{link(j["org"], j.get("url"))}</p>'
+        f'<article class="job"><p class="dates">{e(j["dates"])}{logo(j)}</p><div><h3>{e(j["role"])}</h3><p class="org">{link(j["org"], j.get("url"))}</p>'
         + (f'<p>{e(j["text"])}</p>' if j['text'] else '')
         + ('<ul>' + ''.join(f'<li>{e(p)}</li>' for p in j['points']) + '</ul>' if j['points'] else '') + '</div></article>' for j in items)
+
+def orgs():
+    out = '<ul class="orgs">'
+    for o in SITE['orgs']:
+        mark = f'<span class="tile"><img src="{o["logo"]}" alt="" width="240" height="240"></span>' if o.get('logo') else f'<span class="wordmark" aria-hidden="true">{e(o["name"])}</span>'
+        body = f'{mark}<b>{e(o["name"])}</b><span>{e(o["text"])}</span>'
+        out += '<li>' + (f'<a href="{o["url"]}">{body}</a>' if o.get('url') else f'<div>{body}</div>') + '</li>'
+    return out + '</ul>'
 
 def cvlist(items):
     return '<ul class="rows small">' + ''.join(f'<li>{link(t, u) if u else f"<b>{e(t)}</b>"}<span>{e(v)}</span><time>{y}</time></li>' for t, v, y, u in items) + '</ul>'
@@ -116,24 +117,26 @@ def main():
     shutil.copytree(ROOT / 'static', OUT)
     intro = ''.join(f'<p>{e(p)}</p>' for p in SITE['intro'])
     first, last = SITE['name'].split()
-    stream = art('ink-stream', 'Ink drawing of Jordan Peacock, his beard streaming out into long flowing lines', cls='stream') + art('ink-pour', 'Ink drawing of Jordan Peacock, his collar and beard pouring down into long flowing lines', '1100/1350', 'tall')
+    portrait = (art('ink-head', 'Ink drawing of Jordan Peacock looking out over the Winnipeg skyline', cls='head')
+                + art('ink-tall', 'Ink drawing of Jordan Peacock above the Winnipeg skyline', '1100/1175', 'tall')
+                + art('winnipeg', 'Silhouette of downtown Winnipeg, from the Esplanade Riel bridge to Portage and Main', '2600/542', 'skyline'))
     band = lambda cls, h, href, inner: f'<section class="band {cls}"><h2 class="big"><a href="{href}">{h}</a></h2>{inner}</section>'
-    say = f'<section class="band deep"><div class="say">{intro}<p><a class="button" href="/cv/">Read the CV</a></p></div></section>'
+    say = f'<section class="band deep">{orgs()}<div class="say">{intro}<p><a class="button" href="/cv/">Read the CV</a></p></div></section>'
     sheet = lambda inner: f'<div class="sheet">{inner}</div>'
     page('/', SITE['name'], '\n'.join([
-        f'<section class="hero sun">{stream}<h1><span>{first}</span> <span>{last}</span></h1></section>',
-        current('sun-ink', 'deep', .4), say,
-        current('deep-ink', 'ice', 2.2), band('ice', 'Writing', '/writing/', rows(SITE['writing'])),
-        current('ice-ink', 'sun', 3.7), band('sun', 'Books', '/ebooks/', books(False)),
-        current('sun-ink', 'deep', 5.1), band('deep', 'Talks', '/talks/', rows(SITE['talks'])),
-        current('deep-ink', 'ice', .9), band('ice', 'Games', '/games/', games()),
-        current('ice-ink', 'paper', 2.9)]), cls='home')
+        f'<section class="hero sun">{portrait}<h1><span>{first}</span> <span>{last}</span></h1></section>',
+        say,
+        edge('ice', 2.2), band('ice', 'Writing', '/writing/', rows(SITE['writing'])),
+        edge('sun', 3.7), band('sun', 'Books', '/ebooks/', books(False)),
+        edge('deep', 5.1), band('deep', 'Talks', '/talks/', rows(SITE['talks'])),
+        edge('ice', .9), band('ice', 'Games', '/games/', games()),
+        edge('paper', 2.9)]), cls='home')
     page('/writing/', 'Writing', masthead('Writing') + sheet(f"<h2>Essays</h2>{rows(SITE['writing'])}<h2>Fiction</h2>{rows(SITE['fiction'])}<h2>Drafts</h2>{rows(SITE['drafts'])}"))
     page('/talks/', 'Talks', masthead('Talks') + sheet(rows(SITE['talks'])))
     page('/ebooks/', 'Books', masthead('Books', '<p>Books I edited. The Venkatesh Rao titles were also curated, for <a href="https://www.ribbonfarm.com/">Ribbonfarm</a> and <a href="https://breakingsmart.com/">Breaking Smart</a>.</p>') + sheet(books(True)))
     page('/games/', 'Games', masthead('Games') + sheet(f'{games()}<h2>Client work</h2><p>{e(SITE["client_games"])}</p>'))
-    page('/about/', 'About', '<header class="wide sun"><h1>About</h1>' + art('ink-cat', 'Ink drawing of Jordan Peacock and a long-haired cat, joined by the same flowing lines', '2200/1228', 'crop')
-         + '</header>' + current('sun-ink', 'deep', 4.4) + say + current('deep-ink', 'paper', 1.8))
+    page('/about/', 'About', '<header class="wide sun"><h1>About</h1>' + art('ink-cat', 'Ink drawing of Jordan Peacock on a sofa beside a long-haired cat', '2200/1228', 'crop')
+         + '</header>' + edge('deep', 4.4) + say + edge('paper', 1.8))
     page('/cv/', 'CV', masthead(SITE['name'], f'<p>{e(CV["profile"])}</p>') + sheet(f"<h2>Work</h2>{entries(CV['work'])}<h2>Volunteering</h2>{entries(CV['volunteering'])}<h2>Education</h2>{entries(CV['education'])}"
          + ''.join(f'<h2>{e(h)}</h2>{cvlist(i)}' for h, i in CV['lists'])), desc='Curriculum vitae of Jordan Peacock.', cls='cv')
     done = set()
@@ -141,10 +144,10 @@ def main():
         for i in SITE[group]:
             body = (ROOT / f"content/pages/{i['slug']}.html").read_text('utf-8')
             done.add(i['slug'])
-            page(f"/{i['slug']}/", i['title'], f'<header class="masthead sun post-head"><h1>{e(i["title"])}</h1><p>{e(i["venue"])}, {i["date"][:4]}</p></header>{current("sun-ink", "paper", len(i["slug"]) % 6)}<div class="sheet"><article class="post">\n{body}<p class="back"><a href="{back}">More {back.strip("/")}</a></p></article></div>', desc=f"{i['title']}. {i['venue']}, {i['date'][:4]}.")
+            page(f"/{i['slug']}/", i['title'], f'<header class="masthead sun post-head"><h1>{e(i["title"])}</h1><p>{e(i["venue"])}, {i["date"][:4]}</p></header>{edge("paper", len(i["slug"]) % 6)}<div class="sheet"><article class="post">\n{body}<p class="back"><a href="{back}">More {back.strip("/")}</a></p></article></div>', desc=f"{i['title']}. {i['venue']}, {i['date'][:4]}.")
     left = {f.stem for f in (ROOT / 'content/pages').glob('*.html')} - done
     if left: raise SystemExit(f'content/pages not listed in site.json: {sorted(left)}')
-    page('/404', 'Page not found', '<header class="wide sun"><h1>Page not found</h1>' + art('ink-eyes', 'Ink close-up of a pair of eyes under sweeping hair', '2000/1116', 'fade') + '</header>' + current('sun-ink', 'paper', 2) + '<div class="sheet"><p><a href="/">Go to the home page</a></p></div>')
+    page('/404', 'Page not found', '<header class="wide sun"><h1>Page not found</h1>' + art('ink-eyes', 'Ink close-up of a pair of eyes under tousled hair', '2000/1116', 'fade') + '</header>' + edge('paper', 2) + '<div class="sheet"><p><a href="/">Go to the home page</a></p></div>')
     (OUT / 'rss.xml').write_text(rss(), 'utf-8')
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f"<url><loc>{SITE['url']}{u}</loc></url>\n" for u in urls) + '</urlset>\n', 'utf-8')
     print(f'{len(urls)} pages -> {OUT}')
