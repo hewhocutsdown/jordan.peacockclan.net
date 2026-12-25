@@ -299,5 +299,84 @@
       ],
       "place": "Minneapolis, Minnesota"
     }
-  ]
+  ],
+  "publications": [
+    {
+      "title": "EI3P technical whitepaper, original draft",
+      "venue": "Ethereum project",
+      "date": "2018"
+    },
+    {
+      "title": "Objects of Knowledge",
+      "venue": "Peer-reviewed, &&& Vol. 2",
+      "date": "2014"
+    },
+    {
+      "slug": "cartographies-of-power",
+      "title": "Cartographies of Power",
+      "venue": "Peer-reviewed, SynaptIQ+",
+      "date": "2013"
+    },
+    {
+      "title": "Pattern Against User",
+      "venue": "Peer-reviewed, O-Zone Vol. 1",
+      "date": "2012"
+    }
+  ],
+  "gm": {
+    "intro": [
+      "Runs tabletop roleplaying games as Sortilege: in person in Winnipeg, at conventions around North America, and online. Teaches new systems and settings to new players, including people who have never played an RPG."
+    ],
+    "year": "In 2025",
+    "numbers": [
+      [
+        "190+",
+        "sessions run"
+      ],
+      [
+        "27",
+        "game systems"
+      ],
+      [
+        "5",
+        "conventions"
+      ],
+      [
+        "2",
+        "festivals organized"
+      ],
+      [
+        "2",
+        "schools with after-school programs"
+      ]
+    ],
+    "facts": [
+      [
+        "Systems",
+        "The One Ring, Legend of the Five Rings, Ars Magica, Vampire: The Masquerade, Call of Cthulhu, Good Society, Root, Daggerheart, The Expanse and Dungeons &amp; Dragons, among others."
+      ],
+      [
+        "For publishers",
+        "Ran The Expanse and The Fifth Season for Green Ronin, and Fallen London for Magpie Games, at Gen Con 2025."
+      ],
+      [
+        "Reviews and press",
+        "Rated 5.0 from 31 reviews on StartPlaying as of December 2026. Featured in <a href=\"https://racketmn.com/how-mn-game-masters-are-going-pro-and-building-community\">Racket</a> and <a href=\"https://www.thecraftofplay.com/p/building-a-better-game-master\">The Craft of Play</a>."
+      ]
+    ],
+    "links": [
+      [
+        "See upcoming games",
+        "https://rsvp.sortilege.online"
+      ],
+      [
+        "Book on StartPlaying",
+        "https://startplaying.games/gm/sortilege"
+      ],
+      [
+        "Read the 2025 review",
+        "https://sortilege.online/2025-full-year-full-time/"
+      ]
+    ]
+  }
 }

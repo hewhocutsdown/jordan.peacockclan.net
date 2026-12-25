@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'docs'
 SITE = json.loads((ROOT / 'content/site.json').read_text('utf-8'))
 CV = json.loads((ROOT / 'content/cv.json').read_text('utf-8'))
-NAV = [('CV', '/cv/'), ('Writing', '/writing/'), ('Talks', '/talks/'), ('Books', '/ebooks/'), ('Games', '/games/'), ('About', '/about/')]
+NAV = [('CV', '/cv/'), ('Writing', '/writing/'), ('Talks', '/talks/'), ('Edited Volumes', '/ebooks/'), ('Games', '/games/'), ('About', '/about/')]
 FONTS = 'https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Libre+Franklin:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&display=swap'
 urls = []
 
@@ -66,7 +66,7 @@ def page(path, title, main, desc=None, cls=''):
 
 def rows(items):
     return '<ul class="rows">' + ''.join(
-        f'<li><a href="/{i["slug"]}/">{e(i["title"])}</a><span>{e(i["venue"])}</span><time>{i["date"][:4]}</time></li>' for i in items) + '</ul>'
+        f'<li>{link(i["title"], "/" + i["slug"] + "/") if i.get("slug") else "<b>" + e(i["title"]) + "</b>"}<span>{e(i["venue"])}</span><time>{i["date"][:4]}</time></li>' for i in items) + '</ul>'
 
 def games():
     return '<div class="games">' + ''.join(
@@ -107,6 +107,13 @@ def stints():
                 f'<ol>{"".join(f"<li><span>{e(r)}</span> <span>{e(y)}</span></li>" for r, y in o["roles"])}</ol>{text}</div></li>')
     return out + '</ul>'
 
+def gm():
+    g = SITE['gm']
+    return ('<div class="say">' + ''.join(f'<p>{e(p)}</p>' for p in g['intro']) + '</div>'
+            + f'<h3 class="year">{e(g["year"])}</h3><dl class="count">' + ''.join(f'<div><dt>{e(t)}</dt><dd>{e(n)}</dd></div>' for n, t in g['numbers']) + '</dl>'
+            + '<div class="facts">' + ''.join(f'<div><h3>{e(h)}</h3><p>{t}</p></div>' for h, t in g['facts']) + '</div>'
+            + '<p class="buttons">' + ''.join(f'<a class="button" href="{e(u)}">{e(t)}</a>' for t, u in g['links']) + '</p>')
+
 def cvlist(items):
     return '<ul class="rows small">' + ''.join(f'<li>{link(t, u) if u else f"<b>{e(t)}</b>"}<span>{e(v)}</span><time>{y}</time></li>' for t, v, y, u in items) + '</ul>'
 
@@ -129,20 +136,19 @@ def main():
     portrait = (art('ink-head', 'Ink drawing of Jordan Peacock looking out over the Winnipeg skyline', cls='head')
                 + art('ink-tall', 'Ink drawing of Jordan Peacock above the Winnipeg skyline', '1100/1175', 'tall')
                 + art('winnipeg', 'Silhouette of downtown Winnipeg, from the Esplanade Riel bridge to Portage and Main', '2600/542', 'skyline'))
-    band = lambda cls, h, href, inner: f'<section class="band {cls}"><h2 class="big"><a href="{href}">{h}</a></h2>{inner}</section>'
+    band = lambda cls, h, href, inner: f'<section class="band {cls}"><h2 class="big">{link(h, href)}</h2>{inner}</section>'
     say = f'<section class="band deep">{orgs()}{stints()}<div class="say">{intro}<p><a class="button" href="/cv/">Read the CV</a></p></div></section>'
     sheet = lambda inner: f'<div class="sheet">{inner}</div>'
     page('/', SITE['name'], '\n'.join([
         f'<section class="hero sun">{portrait}<h1><span>{first}</span> <span>{last}</span></h1></section>',
         say,
-        edge('ice', 2.2), band('ice', 'Writing', '/writing/', rows(SITE['writing'])),
-        edge('sun', 3.7), band('sun', 'Books', '/ebooks/', books(False)),
-        edge('deep', 5.1), band('deep', 'Talks', '/talks/', rows(SITE['talks'])),
-        edge('ice', .9), band('ice', 'Games', '/games/', games()),
+        edge('ice', 2.2), band('ice', 'Publications', '', rows(SITE['publications'])),
+        edge('sun', 3.7), band('sun', 'Edited Volumes', '/ebooks/', books(False)),
+        edge('deep', 5.1), band('deep', 'Professional GM', '', gm()),
         edge('paper', 2.9)]), cls='home')
     page('/writing/', 'Writing', masthead('Writing') + sheet(f"<h2>Essays</h2>{rows(SITE['writing'])}<h2>Fiction</h2>{rows(SITE['fiction'])}<h2>Drafts</h2>{rows(SITE['drafts'])}"))
     page('/talks/', 'Talks', masthead('Talks') + sheet(rows(SITE['talks'])))
-    page('/ebooks/', 'Books', masthead('Books', '<p>Books I edited. The Venkatesh Rao titles were also curated, for <a href="https://www.ribbonfarm.com/">Ribbonfarm</a> and <a href="https://breakingsmart.com/">Breaking Smart</a>.</p>') + sheet(books(True)))
+    page('/ebooks/', 'Edited Volumes', masthead('Edited Volumes', '<p>Books I edited. The Venkatesh Rao titles were also curated, for <a href="https://www.ribbonfarm.com/">Ribbonfarm</a> and <a href="https://breakingsmart.com/">Breaking Smart</a>.</p>') + sheet(books(True)))
     page('/games/', 'Games', masthead('Games') + sheet(f'{games()}<h2>Client work</h2><p>{e(SITE["client_games"])}</p>'))
     page('/about/', 'About', '<header class="wide sun"><h1>About</h1>' + art('ink-cat', 'Ink drawing of Jordan Peacock on a sofa beside a long-haired cat', '2200/1228', 'crop')
          + '</header>' + edge('deep', 4.4) + say + edge('paper', 1.8))
