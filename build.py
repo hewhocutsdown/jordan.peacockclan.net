@@ -133,7 +133,7 @@ def cvlist(items):
 
 def rss():
     items = ''
-    for i in sorted(SITE['writing'] + SITE['fiction'], key=lambda i: i['date'], reverse=True):
+    for i in sorted((i for i in SITE['writing'] + SITE['fiction'] if len(i['date']) == 10), key=lambda i: i['date'], reverse=True):
         u = f"{SITE['url']}/{i['slug']}/"
         d = format_datetime(datetime.fromisoformat(i['date']).replace(hour=12, tzinfo=timezone.utc))
         items += f"<item><title>{e(i['title'])}</title><link>{u}</link><guid>{u}</guid><pubDate>{d}</pubDate></item>\n"
