@@ -107,6 +107,34 @@ def stints():
                 f'<ol>{"".join(f"<li><span>{e(r)}</span> <span>{e(y)}</span></li>" for r, y in o["roles"])}</ol>{text}</div></li>')
     return out + '</ul>'
 
+# Shows one publication at a time, following the paper under the pointer. Without it, all of them are listed.
+PICK = '''<script>
+(() => {
+  const box = document.querySelector('.papers'), stack = box.querySelector('.leaves')
+  const leaves = [...stack.children], notes = [...box.querySelectorAll('li')]
+  const pick = n => [leaves, notes].forEach(set => set.forEach((el, i) => {
+    el.classList.toggle('on', i === n)
+    if (set === leaves) el.setAttribute('aria-pressed', i === n)
+  }))
+  const at = ev => {
+    const step = leaves[1].offsetLeft - leaves[0].offsetLeft
+    const x = ev.clientX - stack.getBoundingClientRect().left
+    pick(Math.max(0, Math.min(leaves.length - 1, Math.floor(x / step))))
+  }
+  stack.removeAttribute('aria-hidden')
+  box.querySelector('ol').setAttribute('aria-live', 'polite')
+  leaves.forEach((el, i) => {
+    el.tabIndex = 0
+    el.setAttribute('role', 'button')
+    el.addEventListener('focus', () => el.matches(':focus-visible') && pick(i))
+  })
+  stack.addEventListener('pointermove', ev => ev.pointerType === 'mouse' && at(ev))
+  stack.addEventListener('click', at)
+  box.classList.add('one')
+  pick(0)
+})()
+</script>'''
+
 def papers():
     items = SITE['publications']
     stack = ''.join(f'<div class="leaf"><b>{e(p["title"])}</b><i>{e(p["venue"])}</i></div>' for p in items)
@@ -114,7 +142,7 @@ def papers():
     for p in items:
         url = p.get('url') or (f'/{p["slug"]}/' if p.get('slug') else None)
         out += f'<li><h3>{link(p["title"], url)}</h3><p class="venue">{e(p["venue"])}, {p["date"]}</p>' + (f'<p>{e(p["text"])}</p>' if p.get('text') else '') + '</li>'
-    return f'<div class="papers"><div class="leaves" aria-hidden="true">{stack}</div><ol>{out}</ol></div>'
+    return f'<div class="papers"><div class="leaves" aria-hidden="true">{stack}</div><ol>{out}</ol></div>' + PICK
 
 def gm():
     g = SITE['gm']

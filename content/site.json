@@ -410,10 +410,10 @@
       },
       {
         "name": "The One Ring",
-        "logo": "/img/logos/tor-title.webp",
+        "logo": "/img/logos/one-ring.webp",
         "size": [
           660,
-          175
+          169
         ],
         "dark": true
       },
@@ -569,15 +569,6 @@
           220
         ],
         "dark": false
-      },
-      {
-        "name": "Cy_Borg",
-        "logo": "/img/logos/cyborg.webp",
-        "size": [
-          220,
-          220
-        ],
-        "dark": true
       }
     ],
     "press": "Featured in <a href=\"https://racketmn.com/how-mn-game-masters-are-going-pro-and-building-community\">Racket</a> and <a href=\"https://www.thecraftofplay.com/p/building-a-better-game-master\">The Craft of Play</a>."
