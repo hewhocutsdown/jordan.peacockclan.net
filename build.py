@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'docs'
 SITE = json.loads((ROOT / 'content/site.json').read_text('utf-8'))
 CV = json.loads((ROOT / 'content/cv.json').read_text('utf-8'))
-NAV = [('CV', '/cv/'), ('Writing', '/writing/'), ('Talks', '/talks/'), ('Edited Volumes', '/ebooks/'), ('Games', '/games/'), ('About', '/about/')]
+NAV = [('CV', '/cv/'), ('Writing', '/writing/'), ('Talks', '/talks/'), ('Edited Volumes', '/ebooks/'), ('Games', '/games/')]
 FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Climate+Crisis&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&display=swap'
 urls = []
 
@@ -172,14 +172,12 @@ def rss():
 def main():
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / 'static', OUT)
-    intro = ''.join(f'<p>{e(p)}</p>' for p in SITE['intro'])
     first, last = SITE['name'].split()
     portrait = (art('ink-head', 'Ink drawing of Jordan Peacock looking out over the Winnipeg skyline', cls='head')
                 + art('ink-tall', 'Ink drawing of Jordan Peacock above the Winnipeg skyline', '1100/1175', 'tall')
                 + art('winnipeg', 'Silhouette of downtown Winnipeg, from the Esplanade Riel bridge to Union Station', '2600/542', 'skyline'))
     band = lambda cls, h, href, inner: f'<section class="band {cls}"><h2 class="big">{link(h, href)}</h2>{inner}</section>'
     cards = f'<section class="band deep">{orgs()}{stints()}</section>'
-    say = f'<section class="band deep">{orgs()}{stints()}<div class="say">{intro}<p><a class="button" href="/cv/">Read the CV</a></p></div></section>'
     sheet = lambda inner: f'<div class="sheet">{inner}</div>'
     page('/', SITE['name'], '\n'.join([
         f'<section class="hero sun">{portrait}<h1><span>{first}</span> <span>{last}</span></h1></section>',
@@ -192,8 +190,6 @@ def main():
     page('/talks/', 'Talks', masthead('Talks') + sheet(rows(SITE['talks'])))
     page('/ebooks/', 'Edited Volumes', masthead('Edited Volumes', '<p>Books I edited. The Venkatesh Rao titles were also curated, for <a href="https://www.ribbonfarm.com/">Ribbonfarm</a> and <a href="https://breakingsmart.com/">Breaking Smart</a>.</p>') + sheet(books(True)))
     page('/games/', 'Games', masthead('Games') + sheet(f'{games()}<h2>Client work</h2><p>{e(SITE["client_games"])}</p>'))
-    page('/about/', 'About', '<header class="wide sun"><h1>About</h1>' + art('ink-cat', 'Ink drawing of Jordan Peacock on a sofa beside a long-haired cat', '2200/1228', 'crop')
-         + '</header>' + edge('deep', 4.4) + say + edge('paper', 1.8))
     page('/cv/', 'CV', masthead(SITE['name'], f'<p>{e(CV["profile"])}</p>') + sheet(f"<h2>Work</h2>{entries(CV['work'])}<h2>Volunteering</h2>{entries(CV['volunteering'])}<h2>Education</h2>{entries(CV['education'])}"
          + ''.join(f'<h2>{e(h)}</h2>{cvlist(i)}' for h, i in CV['lists'])), desc='Curriculum vitae of Jordan Peacock.', cls='cv')
     done = set()
