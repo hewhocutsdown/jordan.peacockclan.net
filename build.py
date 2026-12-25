@@ -12,7 +12,7 @@ OUT = ROOT / 'docs'
 SITE = json.loads((ROOT / 'content/site.json').read_text('utf-8'))
 CV = json.loads((ROOT / 'content/cv.json').read_text('utf-8'))
 NAV = [('CV', '/cv/'), ('Writing', '/writing/'), ('Talks', '/talks/'), ('Edited Volumes', '/ebooks/'), ('Games', '/games/'), ('About', '/about/')]
-FONTS = 'https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Libre+Franklin:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&display=swap'
+FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Climate+Crisis&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&display=swap'
 urls = []
 
 def edge(to, s):
@@ -124,9 +124,8 @@ def gm():
     return ('<div class="say">' + ''.join(f'<p>{e(p)}</p>' for p in g['intro']) + '</div>'
             + '<p class="buttons">' + ''.join(f'<a class="button" href="{e(u)}">{e(t)}</a>' for t, u in g['links']) + '</p>'
             + f'<h3 class="sub">Publishers</h3><ul class="orgs pubs">{pubs}</ul><h3 class="sub">Systems</h3>'
-            + f'<div class="reel"><div class="track"><ul>{run(True)}</ul><ul aria-hidden="true">{run(False)}</ul></div>'
-            + '<label><input type="checkbox"> Pause</label></div>'
-            + f'<p class="also">{e(g["also"])}</p><p class="also">{g["press"]}</p>')
+            + f'<div class="reel"><div class="track"><ul>{run(True)}</ul><ul aria-hidden="true">{run(False)}</ul></div></div>'
+            + f'<p class="also">{g["press"]}</p>')
 
 def cvlist(items):
     return '<ul class="rows small">' + ''.join(f'<li>{link(t, u) if u else f"<b>{e(t)}</b>"}<span>{e(v)}</span><time>{y}</time></li>' for t, v, y, u in items) + '</ul>'

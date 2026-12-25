@@ -359,7 +359,7 @@
     "publishers": [
       {
         "name": "Green Ronin Publishing",
-        "text": "The Expanse and The Fifth Season at Gen Con 2025",
+        "text": "The Expanse and The Fifth Season at Gen Con 2025.",
         "url": "https://greenronin.com/",
         "logo": "/img/logos/greenronin.webp",
         "size": [
@@ -369,7 +369,7 @@
       },
       {
         "name": "Magpie Games",
-        "text": "Fallen London at Gen Con 2025",
+        "text": "Fallen London at Gen Con 2025.",
         "url": "https://magpiegames.com/",
         "logo": "/img/logos/magpie.webp",
         "size": [
@@ -379,7 +379,7 @@
       },
       {
         "name": "Wyldwolf Games",
-        "text": "Dungeons & Dragons learn-to-play sessions, 2026",
+        "text": "Campaigns and one-shots since 2024.",
         "url": "https://wyldwolfgames.com/",
         "logo": "/img/logos/wyldwolf.webp",
         "size": [
@@ -400,11 +400,29 @@
         "dark": false
       },
       {
+        "name": "Root",
+        "logo": "/img/logos/root.webp",
+        "size": [
+          660,
+          209
+        ],
+        "dark": false
+      },
+      {
         "name": "The One Ring",
         "logo": "/img/logos/tor-title.webp",
         "size": [
           660,
           175
+        ],
+        "dark": true
+      },
+      {
+        "name": "Good Society",
+        "logo": "/img/logos/good-society.webp",
+        "size": [
+          541,
+          220
         ],
         "dark": true
       },
@@ -418,11 +436,29 @@
         "dark": false
       },
       {
+        "name": "Mouse Guard",
+        "logo": "/img/logos/mouse-guard.webp",
+        "size": [
+          660,
+          112
+        ],
+        "dark": false
+      },
+      {
         "name": "Legend of the Five Rings",
         "logo": "/img/logos/l5r.webp",
         "size": [
-          327,
-          145
+          414,
+          142
+        ],
+        "dark": false
+      },
+      {
+        "name": "Dune: Adventures in the Imperium",
+        "logo": "/img/logos/dune.webp",
+        "size": [
+          660,
+          110
         ],
         "dark": false
       },
@@ -436,11 +472,29 @@
         "dark": false
       },
       {
+        "name": "DIE",
+        "logo": "/img/logos/die.webp",
+        "size": [
+          344,
+          220
+        ],
+        "dark": true
+      },
+      {
         "name": "Call of Cthulhu",
         "logo": "/img/logos/coc.webp",
         "size": [
           508,
           220
+        ],
+        "dark": true
+      },
+      {
+        "name": "The Expanse",
+        "logo": "/img/logos/expanse.webp",
+        "size": [
+          660,
+          115
         ],
         "dark": true
       },
@@ -454,11 +508,29 @@
         "dark": false
       },
       {
+        "name": "The Fifth Season",
+        "logo": "/img/logos/fifth-season.webp",
+        "size": [
+          660,
+          123
+        ],
+        "dark": false
+      },
+      {
         "name": "Werewolf: The Apocalypse",
         "logo": "/img/logos/werewolf.webp",
         "size": [
           660,
           117
+        ],
+        "dark": false
+      },
+      {
+        "name": "TEETH",
+        "logo": "/img/logos/teeth.webp",
+        "size": [
+          528,
+          107
         ],
         "dark": false
       },
@@ -472,10 +544,28 @@
         "dark": true
       },
       {
+        "name": "Draw Steel",
+        "logo": "/img/logos/draw-steel.webp",
+        "size": [
+          660,
+          81
+        ],
+        "dark": false
+      },
+      {
         "name": "Hunter: The Reckoning",
         "logo": "/img/logos/hunter.webp",
         "size": [
           637,
+          220
+        ],
+        "dark": false
+      },
+      {
+        "name": "Coyote & Crow",
+        "logo": "/img/logos/coyote-crow.webp",
+        "size": [
+          486,
           220
         ],
         "dark": false
@@ -490,7 +580,6 @@
         "dark": true
       }
     ],
-    "also": "Also Root, Good Society, Mouse Guard, Dune, DIE, The Expanse, The Fifth Season, TEETH, Draw Steel, Coyote & Crow and others.",
     "press": "Featured in <a href=\"https://racketmn.com/how-mn-game-masters-are-going-pro-and-building-community\">Racket</a> and <a href=\"https://www.thecraftofplay.com/p/building-a-better-game-master\">The Craft of Play</a>."
   }
 }
