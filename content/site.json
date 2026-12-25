@@ -249,7 +249,7 @@
   "orgs": [
     {
       "name": "Dryad Saddle",
-      "text": "Software consultancy. Principal."
+      "text": "Helping individuals and small businesses flourish with bespoke tooling. Principal."
     },
     {
       "name": "Sannvev Institute",
@@ -270,7 +270,7 @@
       "roles": [
         [
           "Co-founder and CEO",
-          "2014 – 2026"
+          ""
         ]
       ],
       "text": "Process automation and services for companies with legacy IT infrastructure, from mainframes to blockchains.",
@@ -278,7 +278,8 @@
       "size": [
         510,
         128
-      ]
+      ],
+      "years": "2014 – 2026"
     },
     {
       "name": "Lowry Hill East Neighborhood Association (LHENA)",
@@ -306,7 +307,8 @@
         486,
         324
       ],
-      "place": "Minneapolis, Minnesota"
+      "place": "Minneapolis, Minnesota",
+      "years": "2020 – 2026"
     }
   ],
   "publications": [

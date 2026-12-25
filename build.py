@@ -98,13 +98,13 @@ def orgs():
     return out + '</ul>'
 
 def stints():
-    out = '<ul class="stints">'
+    out = '<h2 class="sub">Previously</h2><ul class="stints">'
     for o in SITE['stints']:
         name = f'<a href="{o["url"]}">{e(o["name"])}</a>' if o.get('url') else e(o['name'])
         text = f'<p>{e(o["text"])}</p>' if o.get('text') else ''
         place = f'<p class="place">{e(o["place"])}</p>' if o.get('place') else ''
-        out += (f'<li><span class="tile"><img src="{o["logo"]}" alt="" width="{o["size"][0]}" height="{o["size"][1]}"></span><div><h3>{name}</h3>{place}'
-                f'<ol>{"".join(f"<li><span>{e(r)}</span> <span>{e(y)}</span></li>" for r, y in o["roles"])}</ol>{text}</div></li>')
+        out += (f'<li><span class="tile"><img src="{o["logo"]}" alt="" width="{o["size"][0]}" height="{o["size"][1]}"></span><p class="years">{e(o["years"])}</p><div><h3>{name}</h3>{place}'
+                f'<ol>{"".join(f"<li><span>{e(r)}</span>" + (f" <span>{e(y)}</span>" if y else "") + "</li>" for r, y in o["roles"])}</ol>{text}</div></li>')
     return out + '</ul>'
 
 # Shows one publication at a time, following the paper under the pointer. Without it, all of them are listed.
