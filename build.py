@@ -107,12 +107,26 @@ def stints():
                 f'<ol>{"".join(f"<li><span>{e(r)}</span> <span>{e(y)}</span></li>" for r, y in o["roles"])}</ol>{text}</div></li>')
     return out + '</ul>'
 
+def papers():
+    items = SITE['publications']
+    stack = ''.join(f'<div class="leaf"><b>{e(p["title"])}</b><i>{e(p["venue"])}</i></div>' for p in items)
+    out = ''
+    for p in items:
+        url = p.get('url') or (f'/{p["slug"]}/' if p.get('slug') else None)
+        out += f'<li><h3>{link(p["title"], url)}</h3><p class="venue">{e(p["venue"])}, {p["date"]}</p>' + (f'<p>{e(p["text"])}</p>' if p.get('text') else '') + '</li>'
+    return f'<div class="papers"><div class="leaves" aria-hidden="true">{stack}</div><ol>{out}</ol></div>'
+
 def gm():
     g = SITE['gm']
+    img = lambda o, alt: f'<img src="{o["logo"]}" alt="{e(alt)}" width="{o["size"][0]}" height="{o["size"][1]}">'
+    pubs = ''.join(f'<li><a href="{p["url"]}"><span class="tile{" dark" if p.get("dark") else ""}">{img(p, "")}</span><b>{e(p["name"])}</b><span>{e(p["text"])}</span></a></li>' for p in g['publishers'])
+    run = lambda alt: ''.join(f'<li{" class=dark" if s["dark"] else ""}>{img(s, s["name"] if alt else "")}</li>' for s in g['systems'])
     return ('<div class="say">' + ''.join(f'<p>{e(p)}</p>' for p in g['intro']) + '</div>'
-            + f'<h3 class="year">{e(g["year"])}</h3><dl class="count">' + ''.join(f'<div><dt>{e(t)}</dt><dd>{e(n)}</dd></div>' for n, t in g['numbers']) + '</dl>'
-            + '<div class="facts">' + ''.join(f'<div><h3>{e(h)}</h3><p>{t}</p></div>' for h, t in g['facts']) + '</div>'
-            + '<p class="buttons">' + ''.join(f'<a class="button" href="{e(u)}">{e(t)}</a>' for t, u in g['links']) + '</p>')
+            + '<p class="buttons">' + ''.join(f'<a class="button" href="{e(u)}">{e(t)}</a>' for t, u in g['links']) + '</p>'
+            + f'<h3 class="sub">Publishers</h3><ul class="orgs pubs">{pubs}</ul><h3 class="sub">Systems</h3>'
+            + f'<div class="reel"><div class="track"><ul>{run(True)}</ul><ul aria-hidden="true">{run(False)}</ul></div>'
+            + '<label><input type="checkbox"> Pause</label></div>'
+            + f'<p class="also">{e(g["also"])}</p><p class="also">{g["press"]}</p>')
 
 def cvlist(items):
     return '<ul class="rows small">' + ''.join(f'<li>{link(t, u) if u else f"<b>{e(t)}</b>"}<span>{e(v)}</span><time>{y}</time></li>' for t, v, y, u in items) + '</ul>'
@@ -137,12 +151,13 @@ def main():
                 + art('ink-tall', 'Ink drawing of Jordan Peacock above the Winnipeg skyline', '1100/1175', 'tall')
                 + art('winnipeg', 'Silhouette of downtown Winnipeg, from the Esplanade Riel bridge to Portage and Main', '2600/542', 'skyline'))
     band = lambda cls, h, href, inner: f'<section class="band {cls}"><h2 class="big">{link(h, href)}</h2>{inner}</section>'
+    cards = f'<section class="band deep">{orgs()}{stints()}</section>'
     say = f'<section class="band deep">{orgs()}{stints()}<div class="say">{intro}<p><a class="button" href="/cv/">Read the CV</a></p></div></section>'
     sheet = lambda inner: f'<div class="sheet">{inner}</div>'
     page('/', SITE['name'], '\n'.join([
         f'<section class="hero sun">{portrait}<h1><span>{first}</span> <span>{last}</span></h1></section>',
-        say,
-        edge('ice', 2.2), band('ice', 'Publications', '', rows(SITE['publications'])),
+        cards,
+        edge('ice', 2.2), band('ice', 'Publications', '', papers()),
         edge('sun', 3.7), band('sun', 'Edited Volumes', '/ebooks/', books(False)),
         edge('deep', 5.1), band('deep', 'Professional GM', '', gm()),
         edge('paper', 2.9)]), cls='home')

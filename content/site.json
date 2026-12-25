@@ -302,9 +302,11 @@
   ],
   "publications": [
     {
-      "title": "EI3P technical whitepaper, original draft",
-      "venue": "Ethereum project",
-      "date": "2018"
+      "title": "EI3P technical whitepaper",
+      "venue": "Original drafts, Ethereum project",
+      "date": "2018",
+      "url": "https://docs.google.com/document/d/1x8UbYP4vs9DxQiTwzB9S6UyuDdHTgVphSgFISOXkNdg/edit",
+      "text": "EI3P was a proposed data store and query service for Ethereum applications. A network of nodes would answer each query, and comparing their results would verify the answer. The project is now defunct."
     },
     {
       "title": "Objects of Knowledge",
@@ -315,7 +317,8 @@
       "slug": "cartographies-of-power",
       "title": "Cartographies of Power",
       "venue": "Peer-reviewed, SynaptIQ+",
-      "date": "2013"
+      "date": "2013",
+      "text": "Anthropomorphizing Organizations for Social Change. Looks at organizations as political agents, through the Arab Spring in Egypt and Syria."
     },
     {
       "title": "Pattern Against User",
@@ -327,56 +330,151 @@
     "intro": [
       "Runs tabletop roleplaying games as Sortilege: in person in Winnipeg, at conventions around North America, and online. Teaches new systems and settings to new players, including people who have never played an RPG."
     ],
-    "year": "In 2025",
-    "numbers": [
-      [
-        "190+",
-        "sessions run"
-      ],
-      [
-        "27",
-        "game systems"
-      ],
-      [
-        "5",
-        "conventions"
-      ],
-      [
-        "2",
-        "festivals organized"
-      ],
-      [
-        "2",
-        "schools with after-school programs"
-      ]
-    ],
-    "facts": [
-      [
-        "Systems",
-        "The One Ring, Legend of the Five Rings, Ars Magica, Vampire: The Masquerade, Call of Cthulhu, Good Society, Root, Daggerheart, The Expanse and Dungeons &amp; Dragons, among others."
-      ],
-      [
-        "For publishers",
-        "Ran The Expanse and The Fifth Season for Green Ronin, and Fallen London for Magpie Games, at Gen Con 2025."
-      ],
-      [
-        "Reviews and press",
-        "Rated 5.0 from 31 reviews on StartPlaying as of December 2026. Featured in <a href=\"https://racketmn.com/how-mn-game-masters-are-going-pro-and-building-community\">Racket</a> and <a href=\"https://www.thecraftofplay.com/p/building-a-better-game-master\">The Craft of Play</a>."
-      ]
-    ],
     "links": [
       [
-        "See upcoming games",
+        "See upcoming games and sign up",
         "https://rsvp.sortilege.online"
       ],
       [
-        "Book on StartPlaying",
+        "StartPlaying profile",
         "https://startplaying.games/gm/sortilege"
-      ],
-      [
-        "Read the 2025 review",
-        "https://sortilege.online/2025-full-year-full-time/"
       ]
-    ]
+    ],
+    "publishers": [
+      {
+        "name": "Green Ronin Publishing",
+        "text": "The Expanse and The Fifth Season at Gen Con 2025",
+        "url": "https://greenronin.com/",
+        "logo": "/img/logos/greenronin.webp",
+        "size": [
+          694,
+          260
+        ]
+      },
+      {
+        "name": "Magpie Games",
+        "text": "Fallen London at Gen Con 2025",
+        "url": "https://magpiegames.com/",
+        "logo": "/img/logos/magpie.webp",
+        "size": [
+          462,
+          260
+        ]
+      },
+      {
+        "name": "Wyldwolf Games",
+        "text": "Dungeons & Dragons learn-to-play sessions, 2026",
+        "url": "https://wyldwolfgames.com/",
+        "logo": "/img/logos/wyldwolf.webp",
+        "size": [
+          780,
+          215
+        ],
+        "dark": true
+      }
+    ],
+    "systems": [
+      {
+        "name": "Dungeons & Dragons",
+        "logo": "/img/logos/dnd.webp",
+        "size": [
+          638,
+          220
+        ],
+        "dark": false
+      },
+      {
+        "name": "The One Ring",
+        "logo": "/img/logos/tor-title.webp",
+        "size": [
+          660,
+          175
+        ],
+        "dark": true
+      },
+      {
+        "name": "Vampire: The Masquerade",
+        "logo": "/img/logos/vampire.webp",
+        "size": [
+          649,
+          220
+        ],
+        "dark": false
+      },
+      {
+        "name": "Legend of the Five Rings",
+        "logo": "/img/logos/l5r.webp",
+        "size": [
+          327,
+          145
+        ],
+        "dark": false
+      },
+      {
+        "name": "Daggerheart",
+        "logo": "/img/logos/daggerheart.webp",
+        "size": [
+          194,
+          220
+        ],
+        "dark": false
+      },
+      {
+        "name": "Call of Cthulhu",
+        "logo": "/img/logos/coc.webp",
+        "size": [
+          508,
+          220
+        ],
+        "dark": true
+      },
+      {
+        "name": "Ars Magica",
+        "logo": "/img/logos/arm-def.webp",
+        "size": [
+          660,
+          215
+        ],
+        "dark": false
+      },
+      {
+        "name": "Werewolf: The Apocalypse",
+        "logo": "/img/logos/werewolf.webp",
+        "size": [
+          660,
+          117
+        ],
+        "dark": false
+      },
+      {
+        "name": "Eclipse Phase",
+        "logo": "/img/logos/eclipse.webp",
+        "size": [
+          660,
+          174
+        ],
+        "dark": true
+      },
+      {
+        "name": "Hunter: The Reckoning",
+        "logo": "/img/logos/hunter.webp",
+        "size": [
+          637,
+          220
+        ],
+        "dark": false
+      },
+      {
+        "name": "Cy_Borg",
+        "logo": "/img/logos/cyborg.webp",
+        "size": [
+          220,
+          220
+        ],
+        "dark": true
+      }
+    ],
+    "also": "Also Root, Good Society, Mouse Guard, Dune, DIE, The Expanse, The Fifth Season, TEETH, Draw Steel, Coyote & Crow and others.",
+    "press": "Featured in <a href=\"https://racketmn.com/how-mn-game-masters-are-going-pro-and-building-community\">Racket</a> and <a href=\"https://www.thecraftofplay.com/p/building-a-better-game-master\">The Craft of Play</a>."
   }
 }
