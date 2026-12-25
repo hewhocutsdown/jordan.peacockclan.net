@@ -31,7 +31,7 @@ h2,h3,h4,h5{font-family:var(--serif);font-weight:650;line-height:1.15;text-wrap:
 .band>*{max-width:1320px;margin-inline:auto}
 
 .art{background:currentColor;-webkit-mask:var(--art) no-repeat;mask:var(--art) no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
-.hero{position:relative;height:63vw;overflow:hidden}
+.hero{position:relative;height:58.2vw;overflow:hidden}
 .hero .tall{display:none}
 .home .top{justify-content:flex-start}.home .top .name{display:none}
 .hero .art{position:absolute;right:0;top:0;width:100%;aspect-ratio:var(--ar)}

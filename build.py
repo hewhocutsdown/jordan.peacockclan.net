@@ -149,7 +149,7 @@ def main():
     first, last = SITE['name'].split()
     portrait = (art('ink-head', 'Ink drawing of Jordan Peacock looking out over the Winnipeg skyline', cls='head')
                 + art('ink-tall', 'Ink drawing of Jordan Peacock above the Winnipeg skyline', '1100/1175', 'tall')
-                + art('winnipeg', 'Silhouette of downtown Winnipeg, from the Esplanade Riel bridge to Portage and Main', '2600/542', 'skyline'))
+                + art('winnipeg', 'Silhouette of downtown Winnipeg, from the Esplanade Riel bridge to Union Station', '2600/542', 'skyline'))
     band = lambda cls, h, href, inner: f'<section class="band {cls}"><h2 class="big">{link(h, href)}</h2>{inner}</section>'
     cards = f'<section class="band deep">{orgs()}{stints()}</section>'
     say = f'<section class="band deep">{orgs()}{stints()}<div class="say">{intro}<p><a class="button" href="/cv/">Read the CV</a></p></div></section>'
