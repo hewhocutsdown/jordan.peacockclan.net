@@ -71,7 +71,7 @@ def games():
 
 def books(full):
     return f'<div class="{"shelf" if full else "fan"}">' + ''.join(
-        f'<a href="{e(url)}"><img src="/img/{img}" alt="{"" if full else e(t)}" width="300" height="479" loading="lazy">'
+        f'<a href="{e(url)}" target="_blank" rel="noopener"><img src="/img/{img}" alt="{"" if full else e(t)}" width="300" height="479" loading="lazy">'
         + (f'<b>{e(t)}</b><span>{e(by)}, {e(pub)}</span>' if full else '') + '</a>' for t, by, pub, img, url in SITE['books']) + '</div>'
 
 def link(t, u):
@@ -174,7 +174,7 @@ def main():
         edge('paper', 2.9)]), cls='home')
     page('/writing/', 'Writing', masthead('Writing') + sheet(f"<h2>Essays</h2>{rows(SITE['writing'])}<h2>Fiction</h2>{rows(SITE['fiction'])}<h2>Drafts</h2>{rows(SITE['drafts'])}"))
     page('/talks/', 'Talks', masthead('Talks') + sheet(rows(SITE['talks'])))
-    page('/ebooks/', 'Edited Volumes', masthead('Edited Volumes', '<p>Books I edited. The Venkatesh Rao titles were also curated, for <a href="https://www.ribbonfarm.com/">Ribbonfarm</a> and <a href="https://breakingsmart.com/">Breaking Smart</a>.</p>') + sheet(books(True)))
+    page('/ebooks/', 'Edited Volumes', masthead('Edited Volumes', '<p>Books I edited. The Venkatesh Rao titles were also curated, for <a href="https://www.ribbonfarm.com/" target="_blank" rel="noopener">Ribbonfarm</a> and <a href="https://breakingsmart.com/" target="_blank" rel="noopener">Breaking Smart</a>.</p>') + sheet(books(True)))
     page('/games/', 'Games', masthead('Games') + sheet(f'{games()}<h2>Client work</h2><p>{e(SITE["client_games"])}</p>'))
     page('/cv/', 'CV', masthead(SITE['name'], f'<p>{e(CV["profile"])}</p>') + sheet(f"<h2>Work</h2>{entries(CV['work'])}<h2>Volunteering</h2>{entries(CV['volunteering'])}<h2>Education</h2>{entries(CV['education'])}"
          + ''.join(f'<h2>{e(h)}</h2>{cvlist(i)}' for h, i in CV['lists'])), desc='Curriculum vitae of Jordan Peacock.', cls='cv')
