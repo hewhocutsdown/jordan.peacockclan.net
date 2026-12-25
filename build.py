@@ -12,7 +12,7 @@ OUT = ROOT / 'docs'
 SITE = json.loads((ROOT / 'content/site.json').read_text('utf-8'))
 CV = json.loads((ROOT / 'content/cv.json').read_text('utf-8'))
 NAV = [('CV', '/cv/'), ('Writing', '/writing/'), ('Talks', '/talks/'), ('Books', '/ebooks/'), ('Games', '/games/'), ('About', '/about/')]
-FONTS = 'https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979..2050&family=Libre+Franklin:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&display=swap'
+FONTS = 'https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Libre+Franklin:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400&display=swap'
 urls = []
 
 def edge(to, s):
@@ -30,7 +30,7 @@ def page(path, title, main, desc=None, cls=''):
     home = path == '/'
     full = SITE['name'] if home else f"{title} | {SITE['name']}"
     nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == path else ""}>{t}</a>' for t, h in NAV)
-    links = ''.join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in SITE['links'])
+    links = ''.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in SITE['links'])
     out = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +48,6 @@ def page(path, title, main, desc=None, cls=''):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{e(FONTS)}">
 <link rel="stylesheet" href="/style.css">
-<script src="/flow.js" defer></script>
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +55,7 @@ def page(path, title, main, desc=None, cls=''):
 <main id="main">
 {main}
 </main>
-<footer><nav aria-label="Elsewhere">{links}<a href="/rss.xml">RSS</a></nav></footer>
+<footer><nav aria-label="Elsewhere">{links}<a href="/rss.xml" target="_blank" rel="noopener">RSS</a></nav></footer>
 </body>
 </html>
 '''
@@ -98,6 +97,15 @@ def orgs():
         out += '<li>' + (f'<a href="{o["url"]}">{body}</a>' if o.get('url') else f'<div>{body}</div>') + '</li>'
     return out + '</ul>'
 
+def stints():
+    out = '<ul class="stints">'
+    for o in SITE['stints']:
+        name = f'<a href="{o["url"]}">{e(o["name"])}</a>' if o.get('url') else e(o['name'])
+        text = f'<p>{e(o["text"])}</p>' if o.get('text') else ''
+        out += (f'<li><span class="tile"><img src="{o["logo"]}" alt="" width="{o["size"][0]}" height="{o["size"][1]}"></span><div><h3>{name}</h3>'
+                f'<ol>{"".join(f"<li>{e(x)}</li>" for x in o["roles"])}</ol>{text}</div></li>')
+    return out + '</ul>'
+
 def cvlist(items):
     return '<ul class="rows small">' + ''.join(f'<li>{link(t, u) if u else f"<b>{e(t)}</b>"}<span>{e(v)}</span><time>{y}</time></li>' for t, v, y, u in items) + '</ul>'
 
@@ -121,7 +129,7 @@ def main():
                 + art('ink-tall', 'Ink drawing of Jordan Peacock above the Winnipeg skyline', '1100/1175', 'tall')
                 + art('winnipeg', 'Silhouette of downtown Winnipeg, from the Esplanade Riel bridge to Portage and Main', '2600/542', 'skyline'))
     band = lambda cls, h, href, inner: f'<section class="band {cls}"><h2 class="big"><a href="{href}">{h}</a></h2>{inner}</section>'
-    say = f'<section class="band deep">{orgs()}<div class="say">{intro}<p><a class="button" href="/cv/">Read the CV</a></p></div></section>'
+    say = f'<section class="band deep">{orgs()}{stints()}<div class="say">{intro}<p><a class="button" href="/cv/">Read the CV</a></p></div></section>'
     sheet = lambda inner: f'<div class="sheet">{inner}</div>'
     page('/', SITE['name'], '\n'.join([
         f'<section class="hero sun">{portrait}<h1><span>{first}</span> <span>{last}</span></h1></section>',

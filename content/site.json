@@ -3,7 +3,6 @@
   "name": "Jordan Peacock",
   "description": "Jordan Peacock: CV, essays, talks, books and games.",
   "intro": [
-    "Co-founded Becoming Machinic, a process automation company, and ran it from 2014 to 2026.",
     "Edits books, including Sam Bhagwat's AI Agents in Production and the Ribbonfarm Roughs series. Studied philosophy of technology at Metropolitan State University and political theology at the European Graduate School."
   ],
   "links": [
@@ -20,8 +19,8 @@
       "https://github.com/hewhocutsdown"
     ],
     [
-      "Twitter",
-      "https://twitter.com/hewhocutsdown"
+      "Bluesky",
+      "https://bsky.app/profile/hewhocutsdown.bsky.social"
     ],
     [
       "Sortilege",
@@ -254,6 +253,35 @@
       "text": "Board, card and roleplaying games, and gaming events. Founder.",
       "url": "https://sortilege.online/",
       "logo": "/img/logo-sortilege.jpg"
+    }
+  ],
+  "stints": [
+    {
+      "name": "Becoming Machinic",
+      "roles": [
+        "Co-founder and CEO, 2014 – 2026"
+      ],
+      "text": "Process automation and services for companies with legacy IT infrastructure, from mainframes to blockchains.",
+      "logo": "/img/logo-becoming-machinic.png",
+      "size": [
+        510,
+        128
+      ]
+    },
+    {
+      "name": "Lowry Hill East Neighborhood Association (LHENA)",
+      "roles": [
+        "Administrator",
+        "President",
+        "Secretary",
+        "Treasurer"
+      ],
+      "url": "https://thewedge.org/",
+      "logo": "/img/logo-lhena.png",
+      "size": [
+        486,
+        324
+      ]
     }
   ]
 }
