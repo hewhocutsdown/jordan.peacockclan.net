@@ -30,7 +30,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer a{padding:6px 0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#13212ed0,#13212e60 90px,transparent 190px,transparent 45%,#13212ee0)}
 .hero div{position:absolute;z-index:1;inset:auto 0 0;width:min(100% - 40px,960px);margin:auto;padding-bottom:28px}
 .hero h1{color:#fff;font-size:clamp(2.8rem,9vw,5.2rem);line-height:1;margin:0}
-.intro{font:1.25rem/1.55 var(--serif);max-width:38em;padding-top:36px}
+.intro{font:1.25rem/1.55 var(--serif);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:48px;align-items:center;padding-top:36px}
+.ink{display:block}
+@media(prefers-color-scheme:dark){.ink{filter:invert(1)}}
 .button{display:inline-block;font:600 1rem var(--sans);background:var(--deep);color:#fff;padding:13px 22px;text-decoration:none;border-radius:3px}
 .button:hover{background:#2c4860}
 
@@ -47,7 +49,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer a{padding:6px 0}
 body:not(.home) .books{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 26px;margin-top:28px}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
 .games img{display:block;width:100%;height:210px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:12px}
-.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px}.about p:first-child{margin-top:0}.about img{display:block}
+.about{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:36px}.about p:first-child{margin-top:0}.about img{display:block}
 
 .post{max-width:68ch;margin:auto;font:1.1rem/1.7 var(--serif)}
 .post .meta,.post .note,.post .back{font-family:var(--sans);font-size:1rem}
@@ -67,7 +69,7 @@ iframe{display:block;width:100%;border:0;margin:1.6em 0;background:var(--line)}
 @media(max-width:640px){
 .rows li{grid-template-columns:minmax(0,1fr) auto}.rows a,.rows b{grid-column:1/-1}
 .books,body:not(.home) .books{grid-template-columns:repeat(2,minmax(0,1fr))}.home .books{grid-template-columns:repeat(3,minmax(0,1fr))}
-.about,.games,.job{grid-template-columns:minmax(0,1fr)}.about img{max-width:240px}
+.intro,.about,.games,.job{grid-template-columns:minmax(0,1fr)}.ink{max-width:260px;margin:auto}
 .home .top .name{display:none}
 .top nav{gap:0 13px;font-size:.92rem}
 }

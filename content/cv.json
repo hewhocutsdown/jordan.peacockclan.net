@@ -5,8 +5,9 @@
       "role": "Chair",
       "org": "Sannvev Institute, Winnipeg",
       "dates": "2026 – present",
-      "text": "",
-      "points": []
+      "text": "Canadian not-for-profit that charters open standards and reference implementations for trust, provenance and verifiability in AI and information systems.",
+      "points": [],
+      "url": "https://sannvev.ca"
     },
     {
       "role": "Founder",
@@ -40,8 +41,8 @@
     {
       "role": "Information Security Consultant",
       "org": "TCE Strategy",
-      "dates": "From 2017",
-      "text": "Per-project work with the principal, Bryce Austin.",
+      "dates": "2017 – 2025",
+      "text": "Occasional per-project work with the principal, Bryce Austin.",
       "points": [
         "Helped replace a Minnesota manufacturer's entire IT environment after a breach, with the insurer and the FBI.",
         "Ran vulnerability scans for clients in China, Japan, the UK and the United States, and firewall tests for a biotech SCADA environment.",
@@ -97,9 +98,9 @@
     },
     {
       "role": "Senior Technical Support Engineer",
-      "org": "RJS Software Systems (now a division of Fortra)",
+      "org": "RJS Software Systems, later HelpSystems (now Fortra)",
       "dates": "2006 – 2015",
-      "text": "",
+      "text": "HelpSystems acquired RJS in 2014.",
       "points": [
         "Interviewed, trained and led four technical support employees.",
         "Provided third-level support for more than 80 products on IBM i and Windows.",

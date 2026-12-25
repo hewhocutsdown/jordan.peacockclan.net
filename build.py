@@ -65,15 +65,17 @@ def books(full):
         f'<a href="https://www.amazon.com/dp/{asin}"><img src="/img/{img}" alt="{"" if full else e(t)}" width="300" height="479" loading="lazy">'
         + (f'<b>{e(t)}</b><span>{e(by)}, {e(pub)}</span>' if full else '') + '</a>' for t, by, pub, img, asin in SITE['books']) + '</div>'
 
+def link(t, u):
+    return f'<a href="{e(u)}">{e(t)}</a>' if u else e(t)
+
 def entries(items):
     return ''.join(
-        f'<article class="job"><p class="dates">{e(j["dates"])}</p><div><h3>{e(j["role"])}</h3><p class="org">{e(j["org"])}</p>'
+        f'<article class="job"><p class="dates">{e(j["dates"])}</p><div><h3>{e(j["role"])}</h3><p class="org">{link(j["org"], j.get("url"))}</p>'
         + (f'<p>{e(j["text"])}</p>' if j['text'] else '')
         + ('<ul>' + ''.join(f'<li>{e(p)}</li>' for p in j['points']) + '</ul>' if j['points'] else '') + '</div></article>' for j in items)
 
 def cvlist(items):
-    link = lambda t, u: f'<a href="{u}">{e(t)}</a>' if u else f'<b>{e(t)}</b>'
-    return '<ul class="rows">' + ''.join(f'<li>{link(t, u)}<span>{e(v)}</span><time>{y}</time></li>' for t, v, y, u in items) + '</ul>'
+    return '<ul class="rows">' + ''.join(f'<li>{link(t, u) if u else f"<b>{e(t)}</b>"}<span>{e(v)}</span><time>{y}</time></li>' for t, v, y, u in items) + '</ul>'
 
 def rss():
     items = ''
@@ -90,8 +92,9 @@ def main():
     if OUT.exists(): shutil.rmtree(OUT)
     shutil.copytree(ROOT / 'static', OUT)
     intro = ''.join(f'<p>{e(p)}</p>' for p in SITE['intro'])
+    ink = '<img class="ink" src="/img/jordan-ink.png" alt="Ink line drawing of Jordan Peacock" width="1000" height="1244">'
     page('/', SITE['name'], f'''<section class="hero"><img src="/img/ice.jpg" srcset="/img/ice-small.jpg 1000w, /img/ice.jpg 2200w" sizes="100vw" alt="Broken sea ice under a low sun" fetchpriority="high"><div><h1>{e(SITE['name'])}</h1></div></section>
-<section class="intro">{intro}<p><a class="button" href="/cv/">Read the CV</a></p></section>
+<section class="intro"><div>{intro}<p><a class="button" href="/cv/">Read the CV</a></p></div>{ink}</section>
 <section><h2><a href="/writing/">Writing</a></h2>{rows(SITE['writing'])}</section>
 <section><h2><a href="/talks/">Talks</a></h2>{rows(SITE['talks'])}</section>
 <section><h2><a href="/ebooks/">Books edited</a></h2>{books(False)}</section>
@@ -100,7 +103,7 @@ def main():
     page('/talks/', 'Talks', f"<h1>Talks and interviews</h1>{rows(SITE['talks'])}")
     page('/ebooks/', 'Books', f'<h1>Books edited</h1><p>Curated and edited for <a href="https://www.ribbonfarm.com/">Ribbonfarm</a> and <a href="https://breakingsmart.com/">Breaking Smart</a>.</p>{books(True)}')
     page('/games/', 'Games', f'<h1>Games</h1>{games()}')
-    page('/about/', 'About', f'<h1>About</h1><div class="about"><img src="/img/jordan.jpg" alt="Jordan Peacock" width="546" height="546"><div>{intro}</div></div>')
+    page('/about/', 'About', f'<h1>About</h1><div class="about">{ink}<div>{intro}</div></div>')
     page('/cv/', 'CV', f"<h1>{e(SITE['name'])}</h1><p class=\"lede\">{e(CV['profile'])}</p><h2>Work</h2>{entries(CV['work'])}<h2>Volunteering</h2>{entries(CV['volunteering'])}<h2>Education</h2>{entries(CV['education'])}"
          + ''.join(f'<h2>{e(h)}</h2>{cvlist(i)}' for h, i in CV['lists']), desc='Curriculum vitae of Jordan Peacock.', cls='cv')
     done = set()
