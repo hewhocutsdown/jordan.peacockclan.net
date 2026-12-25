@@ -259,7 +259,10 @@
     {
       "name": "Becoming Machinic",
       "roles": [
-        "Co-founder and CEO, 2014 – 2026"
+        [
+          "Co-founder and CEO",
+          "2014 – 2026"
+        ]
       ],
       "text": "Process automation and services for companies with legacy IT infrastructure, from mainframes to blockchains.",
       "logo": "/img/logo-becoming-machinic.png",
@@ -271,17 +274,30 @@
     {
       "name": "Lowry Hill East Neighborhood Association (LHENA)",
       "roles": [
-        "Administrator",
-        "President",
-        "Secretary",
-        "Treasurer"
+        [
+          "Administrator",
+          "2024 – 2026"
+        ],
+        [
+          "President",
+          "2023 – 2024"
+        ],
+        [
+          "Secretary",
+          "2021 – 2023"
+        ],
+        [
+          "Treasurer",
+          "2020 – 2021"
+        ]
       ],
       "url": "https://thewedge.org/",
       "logo": "/img/logo-lhena.png",
       "size": [
         486,
         324
-      ]
+      ],
+      "place": "Minneapolis, Minnesota"
     }
   ]
 }
