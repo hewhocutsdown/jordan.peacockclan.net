@@ -311,19 +311,21 @@
     {
       "title": "Objects of Knowledge",
       "venue": "Peer-reviewed, &&& Vol. 2",
-      "date": "2014"
+      "date": "2014",
+      "text": "Demon-Haunted in a Postsecular and Posthuman World. Looks at the gods and daemons that secular writers have brought back, from Gaia to Moloch and Cthulhu, as a way to make complex systems and their failures easier to grasp."
     },
     {
       "slug": "cartographies-of-power",
       "title": "Cartographies of Power",
       "venue": "Peer-reviewed, SynaptIQ+",
       "date": "2013",
-      "text": "Anthropomorphizing Organizations for Social Change. Looks at organizations as political agents, through the Arab Spring in Egypt and Syria."
+      "text": "Anthropomorphizing Organizations for Social Change. Uses the work of Bruno Latour, Levi Bryant and Walter Wink to describe organizations as political agents, with examples from the Arab Spring in Egypt and Syria."
     },
     {
       "title": "Pattern Against User",
       "venue": "Peer-reviewed, O-Zone Vol. 1",
-      "date": "2012"
+      "date": "2012",
+      "text": "Questions the idea that technological progress makes people more rational. As technologies grow more complex, act more on their own and recede from view, they become harder to understand and control."
     }
   ],
   "gm": {
