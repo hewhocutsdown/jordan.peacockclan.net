@@ -1,0 +1,55 @@
+{
+  "url": "https://jordan.peacockclan.net",
+  "name": "Jordan Peacock",
+  "description": "Jordan Peacock: CV, essays, talks, books and games.",
+  "intro": [
+    "Co-founded Becoming Machinic, an enterprise software company, and ran it from 2014 to 2026. Founded Sortilege Incorporated, which makes and runs games.",
+    "Edited ebooks for Ribbonfarm and Breaking Smart. Studied philosophy of technology at Metropolitan State University and political theology at the European Graduate School."
+  ],
+  "links": [
+    ["LinkedIn", "https://www.linkedin.com/in/jordanlanepeacock/"],
+    ["GitHub", "https://github.com/hewhocutsdown"],
+    ["Twitter", "https://twitter.com/hewhocutsdown"],
+    ["Sortilege", "https://sortilege.online/"]
+  ],
+  "writing": [
+    {"slug": "trading-representation-for-equality", "title": "Trading Representation for Equality", "date": "2015-01-29", "venue": "Sweet Talk"},
+    {"slug": "equilibria-of-violence", "title": "Equilibria of Violence", "date": "2015-01-16", "venue": "Sweet Talk"},
+    {"slug": "divine-command-policy", "title": "Divine Command Policy", "date": "2015-01-14", "venue": "Sweet Talk"},
+    {"slug": "we-have-them-surrounded-in-their-tanks", "title": "We Have Them Surrounded in Their Tanks", "date": "2014-09-17", "venue": "Ribbonfarm"},
+    {"slug": "a-koan-is-not-a-riddle", "title": "A Koan is not a Riddle: A Review of Deleuze's Difference & Repetition", "date": "2014-07-09", "venue": "Ribbonfarm"},
+    {"slug": "power-gradients-and-spherical-cows", "title": "Power Gradients and Spherical Cows", "date": "2014-05-15", "venue": "Ribbonfarm"},
+    {"slug": "love-your-parasites", "title": "Love Your Parasites", "date": "2014-03-26", "venue": "Ribbonfarm"},
+    {"slug": "the-poor-usability-tell", "title": "The Poor Usability Tell", "date": "2014-01-21", "venue": "Ribbonfarm"},
+    {"slug": "cartographies-of-power", "title": "Cartographies of Power", "date": "2013-11-01", "venue": "SynaptIQ+, peer-reviewed"}
+  ],
+  "fiction": [
+    {"slug": "the-wait", "title": "The Wait", "date": "2015-04-06", "venue": "Short story, Eclipse Phase"}
+  ],
+  "drafts": [
+    {"slug": "subjects-and-publics-draft-outline", "title": "Subjects and Publics", "date": "2018-05-28", "venue": "Thesis outline, European Graduate School"}
+  ],
+  "talks": [
+    {"slug": "the-weirding", "title": "The Weirding", "date": "2016", "venue": "RefactorCamp"},
+    {"slug": "hope-without-optimism", "title": "Hope without Optimism", "date": "2016", "venue": "Great Decisions, Global Minnesota"},
+    {"slug": "atheists-talk-philosophy-101", "title": "Atheists Talk: Philosophy 101", "date": "2015", "venue": "Minnesota Atheists"},
+    {"slug": "memeplex-mapping", "title": "Memeplex Mapping", "date": "2015", "venue": "RefactorCamp"},
+    {"slug": "privacy-in-the-information-age", "title": "Privacy in the Information Age", "date": "2015", "venue": "Great Decisions"},
+    {"slug": "interview-science-religion-as-technologies", "title": "Interview: Science & Religion as Technologies", "date": "2014", "venue": "Atheists Talk, part 1"},
+    {"slug": "interview-post-theistic-metaphysics", "title": "Interview: Post-Theistic Metaphysics", "date": "2014", "venue": "Atheists Talk, part 2"},
+    {"slug": "peak-complacence", "title": "Peak Complacence", "date": "2014", "venue": "Great Decisions"},
+    {"slug": "hanging-separately-why-china-and-africa-cannot-meet-as-equals", "title": "Hanging Separately: Why China and Africa cannot meet as equals", "date": "2013", "venue": "Great Decisions"}
+  ],
+  "games": [
+    {"slug": "situation-normal", "title": "Situation Normal", "date": "2018", "venue": "Card game, announced at RefactorCamp", "img": "situation-normal.jpg"},
+    {"slug": "be-slightly-evil", "title": "Be Slightly Evil", "date": "2014", "venue": "Two sets of 250 cards", "img": "bse-lands.jpg"}
+  ],
+  "books": [
+    ["The Rust Age: The Art of Refactored Perception", "Venkatesh Rao", "Ribbonfarm Roughs", "book-art-of-refactored-perception.jpg", "B0757VFXVR"],
+    ["The Rust Age: Getting Ahead, Getting Along, Getting Away", "Venkatesh Rao", "Ribbonfarm Roughs", "book-getting-ahead.jpg", "B0757ZZS6G"],
+    ["The Rust Age: Towards An Appreciative View of Technology", "Venkatesh Rao", "Ribbonfarm Roughs", "book-appreciative-view.jpg", "B07582JRM1"],
+    ["The Rust Age: Mysteries of Money", "Venkatesh Rao", "Ribbonfarm Roughs", "book-mysteries-of-money.jpg", "B0758154B3"],
+    ["Crash Early, Crash Often", "Venkatesh Rao", "Ribbonfarm Roughs", "book-crash-early.jpg", "B073X89RWK"],
+    ["Breaking Smart Season 1", "Venkatesh Rao", "Breaking Smart", "book-breaking-smart.jpg", "B079Q77446"]
+  ]
+}
